@@ -81,7 +81,15 @@ import api from "./axios";
 
 
 // LOGIN
-export const login = (payload)=>api.post('/auth/login',payload);
+export const login = async (payload) => {
+  const response = await api.post("/auth/login", payload);
+
+  if (response.data?.token) {
+    localStorage.setItem("token", response.data.token);
+  }
+
+  return response;
+};
 
 // LOGOUT
 export const logout = ()=>api.post('/auth/logout');
