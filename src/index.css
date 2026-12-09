@@ -1,2 +1,18 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-display: 'Inter', 'sans-serif';
+  --color-primary: #4635B1;
+  --color-bacgroundDark: #141122;
+}
+body {
+  background: #ffffff;
+  color: #1a1a1a;
+  transition: background 0.2s, color 0.2s;
+}
+[data-theme="dark"] body {
+  background: #141122;
+  color: #f1f1f1;
+}
